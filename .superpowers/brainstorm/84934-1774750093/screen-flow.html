@@ -1,0 +1,72 @@
+<h2>App Screen Flow</h2>
+<p class="subtitle">6 core screens — click any to select</p>
+
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px;">
+
+  <div class="option" data-choice="home" onclick="toggleSelect(this)" style="display:block; padding: 0; overflow: hidden; border-radius: 12px;">
+    <div style="background: linear-gradient(135deg, #f5e6d3, #e8d5b7); padding: 20px; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div style="font-size: 28px;">✉️</div>
+      <div>
+        <div style="font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #8b5e3c; margin-bottom: 4px;">1 — Home / Landing</div>
+        <div style="font-size: 12px; color: #6b4c30; line-height: 1.4;">App logo, tagline, "Send a Postcard" CTA, sign in with Google</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="compose" onclick="toggleSelect(this)" style="display:block; padding: 0; overflow: hidden; border-radius: 12px;">
+    <div style="background: linear-gradient(135deg, #fef9f0, #fdf0d5); padding: 20px; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div style="font-size: 28px;">📸</div>
+      <div>
+        <div style="font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #8b5e3c; margin-bottom: 4px;">2 — Compose</div>
+        <div style="font-size: 12px; color: #6b4c30; line-height: 1.4;">Upload photo → flip to back → write message → enter recipient address</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="stamp" onclick="toggleSelect(this)" style="display:block; padding: 0; overflow: hidden; border-radius: 12px;">
+    <div style="background: linear-gradient(135deg, #f0f7f0, #d5ecd5); padding: 20px; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div style="font-size: 28px;">🔖</div>
+      <div>
+        <div style="font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #3c6b3c; margin-bottom: 4px;">3 — Stamp & Preview</div>
+        <div style="font-size: 12px; color: #2d512d; line-height: 1.4;">Auto-stamped based on sender location. Preview full postcard before sending.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="send" onclick="toggleSelect(this)" style="display:block; padding: 0; overflow: hidden; border-radius: 12px;">
+    <div style="background: linear-gradient(135deg, #f0f0ff, #ddddf5); padding: 20px; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div style="font-size: 28px;">📮</div>
+      <div>
+        <div style="font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #3c3c8b; margin-bottom: 4px;">4 — Send Animation</div>
+        <div style="font-size: 12px; color: #2d2d6b; line-height: 1.4;">Postcard slides into a postbox. Confirmation with estimated delivery date.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="dashboard" onclick="toggleSelect(this)" style="display:block; padding: 0; overflow: hidden; border-radius: 12px;">
+    <div style="background: linear-gradient(135deg, #fff5f0, #f5ddd5); padding: 20px; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div style="font-size: 28px;">🗺️</div>
+      <div>
+        <div style="font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #8b3c20; margin-bottom: 4px;">5 — Dashboard / Journey</div>
+        <div style="font-size: 12px; color: #6b2d15; line-height: 1.4;">List of sent postcards. Click any to see animated route on a world map.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="received" onclick="toggleSelect(this)" style="display:block; padding: 0; overflow: hidden; border-radius: 12px;">
+    <div style="background: linear-gradient(135deg, #f5f0ff, #e5d5f5); padding: 20px; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div style="font-size: 28px;">💌</div>
+      <div>
+        <div style="font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #5c3c8b; margin-bottom: 4px;">6 — Received</div>
+        <div style="font-size: 12px; color: #4b2d70; line-height: 1.4;">Email lands in inbox (or in-app notification). Tap to "open" — postcard flips to reveal message.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="margin-top: 24px; padding: 16px; background: rgba(139,94,60,0.08); border-radius: 8px; border-left: 3px solid #8b5e3c;">
+  <div style="font-size: 12px; color: #6b4c30; line-height: 1.6;">
+    <strong>Flow:</strong> Home → Sign in → Compose (photo + message + address) → Stamp Preview → Send animation → Dashboard with journey tracker → Receiver gets email/in-app after delay
+  </div>
+</div>

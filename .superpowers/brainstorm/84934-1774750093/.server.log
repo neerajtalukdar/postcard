@@ -1,0 +1,8 @@
+{"type":"server-started","port":59298,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:59298","screen_dir":"/Users/neerajt/postcard/.superpowers/brainstorm/84934-1774750093"}
+{"type":"screen-added","file":"/Users/neerajt/postcard/.superpowers/brainstorm/84934-1774750093/screen-flow.html"}
+{"type":"screen-added","file":"/Users/neerajt/postcard/.superpowers/brainstorm/84934-1774750093/postcard-design.html"}
+{"type":"screen-added","file":"/Users/neerajt/postcard/.superpowers/brainstorm/84934-1774750093/journey-tracker.html"}
+{"type":"screen-added","file":"/Users/neerajt/postcard/.superpowers/brainstorm/84934-1774750093/journey-tracker-v2.html"}
+{"type":"screen-added","file":"/Users/neerajt/postcard/.superpowers/brainstorm/84934-1774750093/architecture.html"}
+{"type":"screen-added","file":"/Users/neerajt/postcard/.superpowers/brainstorm/84934-1774750093/waiting.html"}
+{"type":"server-stopped","reason":"owner process exited"}

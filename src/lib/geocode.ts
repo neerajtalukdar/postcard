@@ -43,6 +43,11 @@ export async function reverseGeocode(lat: number, lng: number): Promise<{ city: 
   }
 }
 
-function extractComponent(components: any[], type: string): string | null {
-  return components.find((c: any) => c.types.includes(type))?.long_name ?? null
+interface AddressComponent {
+  types: string[]
+  long_name: string
+}
+
+function extractComponent(components: AddressComponent[], type: string): string | null {
+  return components.find((c) => c.types.includes(type))?.long_name ?? null
 }

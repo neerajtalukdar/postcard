@@ -1,0 +1,104 @@
+<h2>System Architecture</h2>
+<p class="subtitle">Next.js + Supabase + BullMQ — how all the pieces connect</p>
+
+<div style="margin-top: 24px; position: relative;">
+
+  <!-- Layer 1: Client -->
+  <div style="background: rgba(126,200,227,0.08); border: 1px solid rgba(126,200,227,0.2); border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;">
+    <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: #7ec8e3; font-weight: 700; margin-bottom: 12px;">Browser (Client)</div>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <div style="background: rgba(126,200,227,0.12); border: 1px solid rgba(126,200,227,0.25); border-radius: 7px; padding: 8px 14px; font-size: 12px; color: #b0dff0;">
+        <strong>React UI</strong><br><span style="opacity:0.7; font-size: 10px;">Postcard composer · 3D flip · Journey tracker</span>
+      </div>
+      <div style="background: rgba(126,200,227,0.12); border: 1px solid rgba(126,200,227,0.25); border-radius: 7px; padding: 8px 14px; font-size: 12px; color: #b0dff0;">
+        <strong>Mapbox GL JS</strong><br><span style="opacity:0.7; font-size: 10px;">Real map · Arc animation · Live marker</span>
+      </div>
+      <div style="background: rgba(126,200,227,0.12); border: 1px solid rgba(126,200,227,0.25); border-radius: 7px; padding: 8px 14px; font-size: 12px; color: #b0dff0;">
+        <strong>Geolocation API</strong><br><span style="opacity:0.7; font-size: 10px;">Browser GPS → sender coords</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Arrow -->
+  <div style="text-align: center; color: rgba(255,255,255,0.2); font-size: 18px; margin: 4px 0;">↕</div>
+
+  <!-- Layer 2: Next.js -->
+  <div style="background: rgba(245,166,35,0.08); border: 1px solid rgba(245,166,35,0.2); border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;">
+    <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: #f5a623; font-weight: 700; margin-bottom: 12px;">Next.js App (Vercel)</div>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <div style="background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.2); border-radius: 7px; padding: 8px 14px; font-size: 12px; color: #ffd89b;">
+        <strong>Pages / App Router</strong><br><span style="opacity:0.7; font-size: 10px;">Home · Compose · Dashboard · Received</span>
+      </div>
+      <div style="background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.2); border-radius: 7px; padding: 8px 14px; font-size: 12px; color: #ffd89b;">
+        <strong>API Routes</strong><br><span style="opacity:0.7; font-size: 10px;">POST /postcards · GET /postcards/:id · geocode</span>
+      </div>
+      <div style="background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.2); border-radius: 7px; padding: 8px 14px; font-size: 12px; color: #ffd89b;">
+        <strong>Haversine util</strong><br><span style="opacity:0.7; font-size: 10px;">Distance → delivery days calc</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Arrow -->
+  <div style="text-align: center; color: rgba(255,255,255,0.2); font-size: 18px; margin: 4px 0;">↕</div>
+
+  <!-- Layer 3: Services side by side -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+
+    <div style="background: rgba(61,133,89,0.1); border: 1px solid rgba(61,133,89,0.25); border-radius: 10px; padding: 14px;">
+      <div style="font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: #5eba7d; font-weight: 700; margin-bottom: 8px;">Supabase</div>
+      <div style="font-size: 11px; color: #a0d4b0; line-height: 1.6;">
+        • PostgreSQL DB<br>
+        • Google OAuth<br>
+        • Photo storage<br>
+        • Row-level security
+      </div>
+    </div>
+
+    <div style="background: rgba(220,38,38,0.08); border: 1px solid rgba(220,38,38,0.2); border-radius: 10px; padding: 14px;">
+      <div style="font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: #f87171; font-weight: 700; margin-bottom: 8px;">BullMQ + Redis</div>
+      <div style="font-size: 11px; color: #fca5a5; line-height: 1.6;">
+        • Delayed job queue<br>
+        • Holds email N days<br>
+        • Fires on deliver_at<br>
+        • Retry on failure
+      </div>
+    </div>
+
+    <div style="background: rgba(139,92,246,0.08); border: 1px solid rgba(139,92,246,0.2); border-radius: 10px; padding: 14px;">
+      <div style="font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: #a78bfa; font-weight: 700; margin-bottom: 8px;">Resend</div>
+      <div style="font-size: 11px; color: #c4b5fd; line-height: 1.6;">
+        • Transactional email<br>
+        • HTML postcard email<br>
+        • Delivery webhook<br>
+        • Open tracking
+      </div>
+    </div>
+
+    <div style="background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); border-radius: 10px; padding: 14px;">
+      <div style="font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: #34d399; font-weight: 700; margin-bottom: 8px;">Google APIs</div>
+      <div style="font-size: 11px; color: #6ee7b7; line-height: 1.6;">
+        • OAuth 2.0 login<br>
+        • Geocoding API<br>
+        • Address → lat/lng<br>
+        • Reverse geocode
+      </div>
+    </div>
+  </div>
+
+  <!-- Data flow note -->
+  <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 16px 20px;">
+    <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); font-weight: 700; margin-bottom: 12px;">Send Flow</div>
+    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; color: rgba(255,255,255,0.5); line-height: 2;">
+      <span style="background: rgba(126,200,227,0.15); border-radius: 4px; padding: 2px 8px; color: #7ec8e3;">GPS detected</span>
+      <span>→</span>
+      <span style="background: rgba(245,166,35,0.15); border-radius: 4px; padding: 2px 8px; color: #f5a623;">Photo uploaded to Supabase Storage</span>
+      <span>→</span>
+      <span style="background: rgba(245,166,35,0.15); border-radius: 4px; padding: 2px 8px; color: #f5a623;">Address geocoded → distance → deliver_at</span>
+      <span>→</span>
+      <span style="background: rgba(220,38,38,0.15); border-radius: 4px; padding: 2px 8px; color: #f87171;">BullMQ job scheduled with delay</span>
+      <span>→</span>
+      <span style="background: rgba(139,92,246,0.15); border-radius: 4px; padding: 2px 8px; color: #a78bfa;">Resend fires email on deliver_at</span>
+    </div>
+  </div>
+
+</div>

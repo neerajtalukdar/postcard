@@ -1,0 +1,119 @@
+<h2>Postcard Design</h2>
+<p class="subtitle">Classic format — front (photo) and back (message + address + stamp)</p>
+
+<div class="split" style="gap: 32px; margin-top: 24px; align-items: flex-start;">
+
+  <!-- FRONT -->
+  <div style="flex: 1;">
+    <div class="label" style="margin-bottom: 12px;">Front</div>
+    <div style="
+      width: 100%;
+      aspect-ratio: 3/2;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+      position: relative;
+      background: linear-gradient(135deg, #7EC8E3, #4a9bb5, #2d6e8a);
+      border: 1px solid rgba(0,0,0,0.08);
+    ">
+      <!-- Photo placeholder -->
+      <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px;">
+        <div style="font-size: 36px; opacity: 0.6;">📷</div>
+        <div style="color: rgba(255,255,255,0.8); font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Your photo fills this</div>
+      </div>
+      <!-- White border like a real postcard -->
+      <div style="position: absolute; inset: 6px; border: 2px solid rgba(255,255,255,0.35); border-radius: 4px; pointer-events: none;"></div>
+      <!-- Location label bottom left -->
+      <div style="position: absolute; bottom: 14px; left: 14px; background: rgba(0,0,0,0.45); color: white; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; backdrop-filter: blur(4px);">
+        Mumbai, India
+      </div>
+    </div>
+    <div style="margin-top: 10px; font-size: 11px; color: var(--text-secondary); text-align: center;">Full-bleed photo, location watermark bottom-left</div>
+  </div>
+
+  <!-- BACK -->
+  <div style="flex: 1;">
+    <div class="label" style="margin-bottom: 12px;">Back</div>
+    <div style="
+      width: 100%;
+      aspect-ratio: 3/2;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+      position: relative;
+      background: #faf7f0;
+      border: 1px solid rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+    ">
+      <!-- Top strip with postcard label -->
+      <div style="background: #f0ebe0; padding: 5px 12px; border-bottom: 1px solid #e0d8c8; display: flex; justify-content: space-between; align-items: center;">
+        <div style="font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #9b8b6b; font-style: italic;">Post Card</div>
+        <div style="font-size: 9px; color: #9b8b6b;">✦</div>
+      </div>
+
+      <!-- Main area -->
+      <div style="flex: 1; display: flex;">
+        <!-- Left: message -->
+        <div style="flex: 1; padding: 10px 12px; border-right: 1px dashed #cec3a8;">
+          <div style="font-size: 8px; color: #b0a088; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">Message</div>
+          <div style="font-size: 10px; color: #5a4a30; line-height: 1.6; font-family: 'Georgia', serif; font-style: italic;">
+            "Wish you were here! The colours of Holi were unbelievable — chaos, joy, and way too much pink powder..."
+          </div>
+          <!-- Lines like a real postcard -->
+          <div style="margin-top: 8px;">
+            <div style="height: 1px; background: #e0d8c8; margin-bottom: 5px;"></div>
+            <div style="height: 1px; background: #e0d8c8; margin-bottom: 5px;"></div>
+            <div style="height: 1px; background: #e0d8c8;"></div>
+          </div>
+        </div>
+
+        <!-- Right: address + stamp -->
+        <div style="width: 44%; padding: 10px 10px 10px 12px; display: flex; flex-direction: column; justify-content: space-between;">
+          <!-- Stamp top right -->
+          <div style="align-self: flex-end;">
+            <div style="
+              width: 38px; height: 46px;
+              border: 2px solid #c47c2a;
+              border-radius: 3px;
+              background: linear-gradient(135deg, #f5a623, #e8851a);
+              display: flex; flex-direction: column; align-items: center; justify-content: center;
+              font-size: 16px;
+              box-shadow: inset 0 0 0 2px rgba(255,255,255,0.3);
+              position: relative;
+              overflow: hidden;
+            ">
+              <div style="font-size: 18px;">🦚</div>
+              <div style="font-size: 6px; color: rgba(255,255,255,0.9); letter-spacing: 0.5px; font-weight: bold;">INDIA</div>
+              <!-- Perforated edges effect -->
+              <div style="position: absolute; top: -3px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #faf7f0; border-radius: 50%;"></div>
+              <div style="position: absolute; bottom: -3px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #faf7f0; border-radius: 50%;"></div>
+              <div style="position: absolute; left: -3px; top: 50%; transform: translateY(-50%); width: 6px; height: 6px; background: #faf7f0; border-radius: 50%;"></div>
+              <div style="position: absolute; right: -3px; top: 50%; transform: translateY(-50%); width: 6px; height: 6px; background: #faf7f0; border-radius: 50%;"></div>
+            </div>
+          </div>
+
+          <!-- Address lines -->
+          <div>
+            <div style="font-size: 7px; color: #b0a088; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">To</div>
+            <div style="height: 1px; background: #c8bda0; margin-bottom: 4px;"></div>
+            <div style="font-size: 9px; color: #5a4a30; line-height: 1.7; font-family: 'Georgia', serif;">
+              Sarah Johnson<br>42 Maple Street<br>Brooklyn, NY 11201<br>United States
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Postmark circle (decorative) -->
+      <div style="position: absolute; top: 28px; left: 42%; width: 36px; height: 36px; border: 2px solid rgba(100,80,50,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+        <div style="font-size: 6px; color: rgba(100,80,50,0.4); text-align: center; line-height: 1.2;">MAR<br>2026</div>
+      </div>
+    </div>
+    <div style="margin-top: 10px; font-size: 11px; color: var(--text-secondary); text-align: center;">Stamp auto-assigned from sender's location (India = peacock)</div>
+  </div>
+
+</div>
+
+<div style="margin-top: 24px; padding: 14px 16px; background: rgba(139,94,60,0.07); border-radius: 8px; border-left: 3px solid #c47c2a; font-size: 12px; color: #6b4c30; line-height: 1.6;">
+  <strong>Stamps (v1):</strong> India → 🦚 Peacock on saffron/orange background &nbsp;|&nbsp; USA → 🦅 Eagle on navy/red background. More locations added over time.
+</div>
