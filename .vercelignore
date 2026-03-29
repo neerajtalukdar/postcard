@@ -1,6 +1,6 @@
 docs/
 worker/
 tests/
-supabase/
+/supabase/
 .superpowers/
 superpowers/
